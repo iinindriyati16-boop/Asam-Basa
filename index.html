@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bahan Ajar IPA Interaktif: Asam, Basa, dan Garam (Kelas IX SMP) | Ibu Iin Indriyati</title>
+    <style>
+        /* =========================================================================
+           1. VARIABEL PALET KIMIA (ASAM MERAH/ORANYE, NETRAL HIJAU, BASA BIRU/UNGU)
+           ========================================================================= */
+        :root {
+            --acid-deep: #991b1b;
+            --acid-main: #dc2626;
+            --acid-orange: #ea580c;
+            --acid-light: #fef2f2;
+            --acid-border: #fecaca;
+
+            --neutral-deep: #065f46;
+            --neutral-main: #059669;
+            --neutral-light: #ecfdf5;
+            --neutral-border: #a7f3d0;
+
+            --base-deep: #1e3a8a;
+            --base-main: #2563eb;
+            --base-purple: #6d28d9;
+            --base-light: #eff6ff;
+            --base-border: #bfdbfe;
+
+            --amber-warn: #d97706;
+            --amber-light: #fffbeb;
+            --amber-border: #fde68a;
+
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-body: #334155;
+            --text-muted: #64748b;
+            --border-subtle: #e2e8f0;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 12px 28px rgba(30, 58, 138, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #fef2f2 0%, #f8fafc 45%, #eff6ff 100%);
+            color: var(--text-body);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* =========================================================================
+           2. HEADER, TOMBOL AKSI & NAVIGASI TAB DENGAN INDIKATOR PROGRES
+           ========================================================================= */
+        header {
+            background: linear-gradient(120deg, #991b1b 0%, #059669 48%, #3730a3 100%);
+            color: #ffffff;
+            padding: 1.15rem 1rem 1rem;
+            box-shadow: 0 4px 22px rgba(15, 23, 42, 0.25);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .brand-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.85rem;
+            flex-shrink: 0;
+        }
+
+        .kurikulum-badge {
+            display: inline-block;
+            background: rgba(15, 23, 42, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 0.15rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+            color: #fef08a;
+        }
+
+        .header-title {
+            font-size: 1.32rem;
+            font-weight: 800;
+            line-height: 1.25;
+            color: #ffffff;
+        }
+
+        .teacher-credit {
+            font-size: 0.86rem;
+            margin-top: 0.25rem;
+            color: #f1f5f9;
+        }
+
+        .teacher-credit strong {
+            background: #fef08a;
+            color: #0f172a;
+            padding: 0.15rem 0.65rem;
+            border-radius: 6px;
+            font-weight: 800;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            align-items: center;
+        }
+
+        .btn-hdr {
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 1.5px solid rgba(255, 255, 255, 0.48);
+            padding: 0.55rem 0.95rem;
+            border-radius: 11px;
+            font-size: 0.81rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            transition: all 0.2s;
+        }
+
+        .btn-hdr:hover {
+            background: #ffffff;
+            color: #0f172a;
+        }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            background: rgba(15, 23, 42, 0.36);
+            padding: 0.4rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: #e2e8f0;
+            padding: 0.65rem 0.7rem;
+            border-radius: 10px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+        }
+
+        .tab-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            font-size: 0.68rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .tab-btn.visited .tab-check {
+            background: var(--neutral-main);
+            color: #ffffff;
+        }
+
+        .tab-btn.active .tab-check {
+            background: var(--base-main);
+            color: #ffffff;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            margin-top: 0.65rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 25%;
+            background: linear-gradient(90deg, #fca5a5, #6ee7b7, #93c5fd);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* =========================================================================
+           3. KARTU MATERI, SUB-TAB INDIKATOR & REAKSI PENETRALAN
+           ========================================================================= */
+        main {
+            flex: 1;
+            padding: 1.75rem 1rem 3rem;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: fadeIn 0.35s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 1.55rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 1.5rem;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.24rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+
+        .pill-acid { background: var(--acid-light); color: var(--acid-main); border: 1px solid var(--acid-border); }
+        .pill-neutral { background: var(--neutral-light); color: var(--neutral-main); border: 1px solid var(--neutral-border); }
+        .pill-base { background: var(--base-light); color: var(--base-main); border: 1px solid var(--base-border); }
+
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.35rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.15rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.25rem;
+        }
+
+        .callout-acid {
+            background: var(--acid-light);
+            border: 1.5px solid var(--acid-border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            color: #7f1d1d;
+        }
+
+        .callout-neutral {
+            background: var(--neutral-light);
+            border: 1.5px solid var(--neutral-border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            color: #064e3b;
+        }
+
+        .callout-base {
+            background: var(--base-light);
+            border: 1.5px solid var(--base-border);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            color: #1e3a8a;
+        }
+
+        .ion-badge {
+            display: inline-block;
+            padding: 0.2rem 0.65rem;
+            border-radius: 8px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            margin: 0.45rem 0;
+            background: #ffffff;
+            border: 1.5px solid currentColor;
+        }
+
+        .chem-list {
+            font-size: 0.84rem;
+            padding-left: 1.15rem;
+            margin-top: 0.4rem;
+        }
+
+        .chem-list li {
+            margin-bottom: 0.3rem;
+        }
+
+        /* Sub-Tab Indikator Buatan vs Alami */
+        .subtab-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin: 0.85rem 0 1.1rem;
+        }
+
+        .subtab-btn {
+            background: #f1f5f9;
+            border: 1.5px solid #cbd5e1;
+            color: #334155;
+            padding: 0.55rem 1.05rem;
+            border-radius: 10px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .subtab-btn.active {
+            background: var(--base-deep);
+            border-color: var(--base-deep);
+            color: #ffffff;
+        }
+
+        .ind-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .ind-flip-card {
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .ind-flip-card:hover {
+            border-color: var(--base-main);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.1);
+        }
+
+        .ind-flip-card.flipped {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        .color-swatch-row {
+            display: flex;
+            gap: 0.45rem;
+            margin-top: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .swatch-pill {
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0.2rem 0.6rem;
+            border-radius: 7px;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        /* Persamaan Reaksi Penetralan Interaktif */
+        .neutral-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.75rem 0;
+        }
+
+        .rx-btn {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            padding: 0.5rem 0.9rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .rx-btn.active {
+            background: var(--neutral-main);
+            border-color: var(--neutral-main);
+            color: #ffffff;
+        }
+
+        .rx-display-box {
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: 14px;
+            padding: 1.2rem;
+            margin-top: 0.5rem;
+        }
+
+        .rx-equation {
+            font-size: 1.15rem;
+            font-weight: 800;
+            text-align: center;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* =========================================================================
+           4. TAB 2: LABORATORIUM VIRTUAL pH & SIMULASI TITRASI PENETRALAN
+           ========================================================================= */
+        .lab-box {
+            background: linear-gradient(135deg, #fef2f2 0%, #ffffff 50%, #eff6ff 100%);
+            border: 2px solid #cbd5e1;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sol-preset-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.55rem;
+            margin: 0.85rem 0 1rem;
+        }
+
+        .sol-chip {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 0.55rem 0.65rem;
+            text-align: left;
+            cursor: pointer;
+            font-size: 0.78rem;
+            transition: all 0.18s;
+        }
+
+        .sol-chip:hover {
+            border-color: #64748b;
+            transform: translateY(-1px);
+        }
+
+        .sol-chip.active {
+            border-width: 2px;
+            border-color: #0f172a;
+            background: #f1f5f9;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.1);
+        }
+
+        .sol-chip strong {
+            display: block;
+            font-size: 0.81rem;
+            color: var(--text-dark);
+        }
+
+        .sol-chip span {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .custom-ph-bar {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 1.1rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .lab-sim-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.25fr;
+            gap: 1.25rem;
+            align-items: stretch;
+        }
+
+        .beaker-stage {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 1rem;
+            color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            border: 1.5px solid #334155;
+        }
+
+        .ind-btn-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 0.75rem;
+        }
+
+        .ind-sel-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            color: #e2e8f0;
+            padding: 0.5rem 0.65rem;
+            border-radius: 9px;
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.18s;
+        }
+
+        .ind-sel-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #ffffff;
+        }
+
+        .meter-panel {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 0.9rem;
+        }
+
+        /* Skala pH 0-14 dengan Jarum Penunjuk */
+        .ph-scale-wrap {
+            position: relative;
+            padding-top: 1.65rem;
+            margin: 0.25rem 0;
+        }
+
+        .ph-needle {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: left 0.3s ease;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .ph-needle-badge {
+            background: #0f172a;
+            color: #fef08a;
+            font-size: 0.75rem;
+            font-weight: 900;
+            padding: 0.12rem 0.45rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .ph-needle-arrow {
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 7px solid #0f172a;
+            margin: 0 auto;
+        }
+
+        .ph-spectrum-bar {
+            height: 22px;
+            border-radius: 999px;
+            background: linear-gradient(90deg,
+                #dc2626 0%,
+                #ea580c 21%,
+                #eab308 38%,
+                #10b981 50%,
+                #0284c7 68%,
+                #2563eb 82%,
+                #6d28d9 100%
+            );
+            border: 1.5px solid #94a3b8;
+        }
+
+        .ph-ticks {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            padding: 0 2px;
+        }
+
+        /* Konsentrasi Ion H+ vs OH- */
+        .ion-bar-wrap {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0.85rem;
+        }
+
+        .ion-meter-row {
+            margin-bottom: 0.55rem;
+        }
+
+        .ion-meter-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .ion-track {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.25rem;
+        }
+
+        .ion-fill-h {
+            height: 100%;
+            background: linear-gradient(90deg, #ef4444, #f97316);
+            width: 50%;
+            transition: width 0.3s ease;
+        }
+
+        .ion-fill-oh {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #7c3aed);
+            width: 50%;
+            transition: width 0.3s ease;
+        }
+
+        /* Simulasi 2: Buret Titrasi Penetralan */
+        .titrasi-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .btn-tit {
+            border: none;
+            padding: 0.62rem 1rem;
+            border-radius: 10px;
+            font-size: 0.83rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .btn-tit:active { transform: scale(0.96); }
+        .btn-drop1 { background: var(--base-main); color: #ffffff; }
+        .btn-drop5 { background: var(--base-purple); color: #ffffff; }
+        .btn-tit-reset { background: #475569; color: #ffffff; }
+
+        /* =========================================================================
+           5. TAB 3: CONTOH SOAL & PEMBAHASAN BERTAHAP (5 BUTIR)
+           ========================================================================= */
+        .ex-card {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 16px;
+            padding: 1.35rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .ex-head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .ex-num {
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 0.25rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        .ex-topic {
+            background: var(--base-light);
+            color: var(--base-main);
+            border: 1px solid var(--base-border);
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.2rem 0.7rem;
+            border-radius: 8px;
+        }
+
+        .ex-q-text {
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            white-space: pre-line;
+        }
+
+        .btn-sol {
+            background: var(--base-main);
+            color: #ffffff;
+            border: none;
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-sol:hover {
+            background: var(--base-deep);
+        }
+
+        .ex-sol-box {
+            display: none;
+            margin-top: 1rem;
+            background: #f8fafc;
+            border-left: 4px solid var(--base-main);
+            border-radius: 0 12px 12px 0;
+            padding: 1rem 1.25rem;
+            font-size: 0.88rem;
+            border-top: 1px solid #e2e8f0;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .ex-sol-box.open {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .sol-step {
+            padding-bottom: 0.55rem;
+            margin-bottom: 0.55rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .sol-step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .sol-lbl {
+            font-weight: 800;
+            color: var(--base-deep);
+            display: inline-block;
+            min-width: 155px;
+        }
+
+        .final-ans-pill {
+            display: inline-block;
+            background: var(--neutral-light);
+            border: 1.5px solid var(--neutral-main);
+            color: #064e3b;
+            padding: 0.3rem 0.75rem;
+            border-radius: 8px;
+            font-weight: 800;
+        }
+
+        /* =========================================================================
+           6. TAB 4: LATIHAN SOAL INTERAKTIF (10 BUTIR PILIHAN GANDA)
+           ========================================================================= */
+        .student-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+            background: var(--base-light);
+            border: 1px solid var(--base-border);
+            padding: 1rem;
+            border-radius: 14px;
+            margin-bottom: 1rem;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--base-deep);
+            margin-bottom: 0.3rem;
+        }
+
+        .field-group input {
+            width: 100%;
+            padding: 0.55rem 0.85rem;
+            border-radius: 9px;
+            border: 1px solid #93c5fd;
+            font-size: 0.9rem;
+            background: #ffffff;
+        }
+
+        .progress-badge {
+            background: #ffffff;
+            border: 1.5px solid var(--base-main);
+            padding: 0.55rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--base-deep);
+            text-align: center;
+        }
+
+        .q-jump-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-bottom: 1.25rem;
+            padding: 0.75rem;
+            background: #f1f5f9;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            align-items: center;
+        }
+
+        .q-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            color: #334155;
+            font-weight: 800;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .q-dot.answered {
+            background: var(--base-light);
+            border-color: var(--base-main);
+            color: var(--base-deep);
+        }
+
+        .q-dot.ok {
+            background: var(--neutral-main);
+            border-color: var(--neutral-main);
+            color: #ffffff;
+        }
+
+        .q-dot.bad {
+            background: var(--acid-main);
+            border-color: var(--acid-main);
+            color: #ffffff;
+        }
+
+        .quiz-card {
+            background: #ffffff;
+            border: 1.5px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 1.35rem;
+            margin-bottom: 1.15rem;
+            scroll-margin-top: 155px;
+        }
+
+        .quiz-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .quiz-num-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: var(--base-deep);
+        }
+
+        .quiz-num-label span {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: var(--base-light);
+            border: 1px solid var(--base-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-q {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin-bottom: 0.9rem;
+            white-space: pre-line;
+        }
+
+        .opts-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .opt-btn {
+            width: 100%;
+            text-align: left;
+            background: #f8fafc;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 0.7rem 0.95rem;
+            font-size: 0.88rem;
+            color: #334155;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            transition: all 0.15s ease;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            background: var(--base-light);
+            border-color: #60a5fa;
+        }
+
+        .opt-btn.selected {
+            background: var(--base-light);
+            border-color: var(--base-main);
+            color: var(--base-deep);
+            font-weight: 700;
+        }
+
+        .opt-btn.correct {
+            background: var(--neutral-light);
+            border-color: var(--neutral-main);
+            color: #064e3b;
+            font-weight: 700;
+        }
+
+        .opt-btn.wrong {
+            background: var(--acid-light);
+            border-color: var(--acid-main);
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+
+        .opt-left {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .opt-letter {
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
+            background: #ffffff;
+            border: 1px solid #94a3b8;
+            font-size: 0.78rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .opt-btn.selected .opt-letter {
+            background: var(--base-main);
+            color: #ffffff;
+            border-color: var(--base-main);
+        }
+
+        .opt-btn.correct .opt-letter {
+            background: var(--neutral-main);
+            color: #ffffff;
+            border-color: var(--neutral-main);
+        }
+
+        .opt-btn.wrong .opt-letter {
+            background: var(--acid-main);
+            color: #ffffff;
+            border-color: var(--acid-main);
+        }
+
+        .quiz-exp {
+            margin-top: 0.9rem;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            background: var(--amber-light);
+            border: 1px solid var(--amber-border);
+            color: #78350f;
+        }
+
+        .quiz-exp.is-ok {
+            background: var(--neutral-light);
+            border-color: var(--neutral-border);
+            color: #064e3b;
+        }
+
+        .result-banner {
+            display: none;
+            background: linear-gradient(120deg, #991b1b 0%, #059669 50%, #1e3a8a 100%);
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .result-banner.show {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.25rem;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .score-card {
+            background: #ffffff;
+            color: #0f172a;
+            padding: 1rem 1.75rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .score-card .big-score {
+            font-size: 2.75rem;
+            font-weight: 900;
+            line-height: 1.1;
+            display: block;
+        }
+
+        .quiz-footer-btns {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        .btn-submit-eval {
+            background: linear-gradient(90deg, var(--neutral-main), var(--base-main));
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 1.5rem;
+            border-radius: 12px;
+            font-size: 0.92rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-submit-eval:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-reset-eval {
+            background: #e2e8f0;
+            color: #1e293b;
+            border: none;
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .warn-banner {
+            display: none;
+            background: #fef3c7;
+            border: 1px solid #f59e0b;
+            color: #92400e;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-top: 0.75rem;
+        }
+
+        /* =========================================================================
+           7. FOOTER, RESPONSIF & PRINT STYLESHEET
+           ========================================================================= */
+        footer {
+            background: #ffffff;
+            border-top: 1px solid var(--border-subtle);
+            padding: 1.25rem 1rem;
+            text-align: center;
+            font-size: 0.83rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 920px) {
+            .grid-3, .grid-2, .ind-cards-grid, .lab-sim-grid { grid-template-columns: 1fr; }
+            .sol-preset-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+            .student-bar { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 480px) {
+            .sol-preset-grid, .ind-btn-group { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, .nav-tabs, .btn-hdr, .quiz-footer-btns, .lab-box, .q-jump-bar, .subtab-bar, .neutral-selector, footer {
+                display: none !important;
+            }
+            .tab-panel {
+                display: block !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            .card, .quiz-card, .ex-card {
+                box-shadow: none !important;
+                border: 1px solid #94a3b8 !important;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================================
+         HEADER & NAVIGASI TAB DENGAN INDIKATOR PROGRES
+         ========================================================================= -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">🧪</div>
+                    <div>
+                        <span class="kurikulum-badge">IPA Terpadu Kelas IX SMP • Kurikulum Merdeka (Fase D)</span>
+                        <h1 class="header-title">Asam, Basa, dan Garam — Kelas IX SMP</h1>
+                        <p class="teacher-credit">Guru: <strong>Iin Indriyati</strong></p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-hdr" onclick="resetAllProgress()" title="Atur ulang simulasi, progres tab, dan latihan soal">
+                        🔄 Reset Kemajuan
+                    </button>
+                    <button class="btn-hdr" onclick="window.print()" title="Cetak bahan ajar atau simpan sebagai PDF">
+                        🖨️ Cetak / Simpan PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigasi 4 Tab Utama -->
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active visited" id="tab-btn-1" onclick="switchTab(1)">
+                    <span class="tab-check" id="chk-1">✓</span> 1. Materi &amp; Konsep
+                </button>
+                <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
+                    <span class="tab-check" id="chk-2">2</span> 2. Laboratorium Virtual pH
+                </button>
+                <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">
+                    <span class="tab-check" id="chk-3">3</span> 3. Contoh &amp; Pembahasan
+                </button>
+                <button class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">
+                    <span class="tab-check" id="chk-4">4</span> 4. Latihan Soal (10 Butir)
+                </button>
+            </nav>
+
+            <!-- Bar Progres Belajar -->
+            <div class="progress-track" title="Progres eksplorasi modul">
+                <div class="progress-fill" id="module-progress-fill"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =========================================================================
+         KONTEN UTAMA
+         ========================================================================= -->
+    <main class="container">
+
+        <!-- =====================================================================
+             TAB 1: MATERI & KONSEP (ASAM-BASA-GARAM, INDIKATOR, PENETRALAN)
+             ===================================================================== -->
+        <section id="panel-1" class="tab-panel active">
+
+            <!-- 1. Karakteristik & Sifat Larutan Asam, Basa, dan Garam -->
+            <div class="card">
+                <span class="pill pill-acid">1. Klasifikasi Zat Kimia</span>
+                <h2>Karakteristik &amp; Sifat Larutan Asam, Basa, dan Garam</h2>
+                <p style="font-size: 0.9rem; margin-bottom: 1rem;">
+                    Menurut teori Arrhenius, sifat asam atau basa suatu zat dalam pelarut air ditentukan oleh jenis ion yang dilepaskannya:
+                </p>
+
+                <div class="grid-3">
+                    <!-- Kolom Asam -->
+                    <div class="callout-acid">
+                        <h3>🍋 Larutan Asam (pH &lt; 7)</h3>
+                        <span class="ion-badge">Melepas Ion H<sup>+</sup> (Ion Hidrogen)</span>
+                        <ul class="chem-list">
+                            <li><strong>Rasa:</strong> Masam (tidak boleh dicicipi di laboratorium!).</li>
+                            <li><strong>Sifat:</strong> Korosif (dapat mengikis logam dan merusak jaringan kulit/kayu).</li>
+                            <li><strong>Kertas Lakmus:</strong> Mengubah lakmus biru menjadi <strong>merah</strong>; lakmus merah tetap merah.</li>
+                            <li><strong>Daya Hantar Listrik:</strong> Menghantarkan arus listrik (elektrolit).</li>
+                            <li><strong>Reaksi dengan Logam:</strong> Menghasilkan gas hidrogen (H<sub>2</sub>).</li>
+                            <li><strong>Contoh Senyawa:</strong> Asam klorida (<strong>HCl</strong>), Asam sulfat (<strong>H<sub>2</sub>SO<sub>4</sub></strong>), Asam asetat/cuka (<strong>CH<sub>3</sub>COOH</strong>), Asam sitrat.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom Netral / Garam -->
+                    <div class="callout-neutral">
+                        <h3>🧂 Larutan Garam / Netral (pH &approx; 7)</h3>
+                        <span class="ion-badge">[H<sup>+</sup>] = [OH<sup>&minus;</sup>] (Hasil Reaksi Asam + Basa)</span>
+                        <ul class="chem-list">
+                            <li><strong>Rasa:</strong> Umumnya asin (seperti garam dapur) atau tawar/beragam.</li>
+                            <li><strong>Sifat:</strong> Bersifat netral jika terbentuk dari asam kuat dan basa kuat (tidak korosif maupun kaustik).</li>
+                            <li><strong>Kertas Lakmus:</strong> Tidak mengubah warna kertas lakmus (merah tetap merah, biru tetap biru).</li>
+                            <li><strong>Daya Hantar Listrik:</strong> Larutan dan lelehannya dapat menghantarkan arus listrik (elektrolit).</li>
+                            <li><strong>Wujud:</strong> Umumnya berbentuk padatan kristal ionik pada suhu ruang.</li>
+                            <li><strong>Contoh Senyawa:</strong> Natrium klorida (<strong>NaCl</strong>), Kalium nitrat (<strong>KNO<sub>3</sub></strong>), Kalsium karbonat (<strong>CaCO<sub>3</sub></strong>).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Kolom Basa -->
+                    <div class="callout-base">
+                        <h3>🧼 Larutan Basa (pH &gt; 7)</h3>
+                        <span class="ion-badge">Melepas Ion OH<sup>&minus;</sup> (Ion Hidroksida)</span>
+                        <ul class="chem-list">
+                            <li><strong>Rasa &amp; Sentuhan:</strong> Pahit dan terasa licin di kulit seperti sabun.</li>
+                            <li><strong>Sifat:</strong> Kaustik (dapat merusak/membakar kulit dan mengemulsi lemak).</li>
+                            <li><strong>Kertas Lakmus:</strong> Mengubah lakmus merah menjadi <strong>biru</strong>; lakmus biru tetap biru.</li>
+                            <li><strong>Daya Hantar Listrik:</strong> Menghantarkan arus listrik (elektrolit).</li>
+                            <li><strong>Daya Bersih:</strong> Dapat melarutkan lemak dan minyak.</li>
+                            <li><strong>Contoh Senyawa:</strong> Natrium hidroksida (<strong>NaOH</strong>), Kalsium hidroksida (<strong>Ca(OH)<sub>2</sub></strong>), Amonium hidroksida (<strong>NH<sub>4</sub>OH</strong>), Magnesium hidroksida (<strong>Mg(OH)<sub>2</sub></strong>).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Kartu Flip / Sub-Tab Indikator Buatan & Indikator Alami -->
+            <div class="card">
+                <span class="pill pill-base">2. Identifikasi Asam &amp; Basa</span>
+                <h2>Indikator Buatan (Sintetis) dan Indikator Alami</h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">
+                    Pilih kategori indikator di bawah ini, lalu <strong>klik setiap kartu</strong> untuk melihat perubahan warna spesifik pada larutan asam, netral, dan basa!
+                </p>
+
+                <div class="subtab-bar">
+                    <button class="subtab-btn active" id="sub-ind-buatan" onclick="switchIndSubTab('buatan')">
+                        🧫 Indikator Buatan / Laboratorium (5)
+                    </button>
+                    <button class="subtab-btn" id="sub-ind-alami" onclick="switchIndSubTab('alami')">
+                        🌺 Indikator Alami Tumbuhan (4)
+                    </button>
+                </div>
+
+                <div class="ind-cards-grid" id="ind-cards-grid">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+            </div>
+
+            <!-- 3. Reaksi Penetralan (Asam + Basa -> Garam + Air) Interaktif -->
+            <div class="card">
+                <span class="pill pill-neutral">3. Reaksi Kimia &amp; Penerapan Sehari-hari</span>
+                <h2>Reaksi Penetralan: Asam + Basa &rarr; Garam + Air</h2>
+                <p style="font-size: 0.89rem;">
+                    Apabila larutan asam dicampurkan dengan larutan basa, ion <strong>H<sup>+</sup></strong> dari asam akan bergabung dengan ion <strong>OH<sup>&minus;</sup></strong> dari basa membentuk molekul air netral (<strong>H<sub>2</sub>O</strong>), sedangkan sisa ion lainnya membentuk senyawa <strong>garam</strong>.
+                </p>
+
+                <div class="neutral-selector">
+                    <button class="rx-btn active" id="rx-btn-0" onclick="selectNeutralRx(0)">1. Reaksi Dasar (HCl + NaOH)</button>
+                    <button class="rx-btn" id="rx-btn-1" onclick="selectNeutralRx(1)">2. Obat Maag / Antasida</button>
+                    <button class="rx-btn" id="rx-btn-2" onclick="selectNeutralRx(2)">3. Pertanian Tanah Asam</button>
+                    <button class="rx-btn" id="rx-btn-3" onclick="selectNeutralRx(3)">4. Sengatan Lebah vs Tawon</button>
+                </div>
+
+                <div class="rx-display-box" id="rx-display-box">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+             TAB 2: LABORATORIUM VIRTUAL pH & SIMULASI TITRASI PENETRALAN
+             ===================================================================== -->
+        <section id="panel-2" class="tab-panel">
+
+            <!-- SIMULASI 1: UJI LARUTAN & INDIKATOR KIMIA VIRTUAL -->
+            <div class="lab-box">
+                <span class="pill pill-base">Simulasi Laboratorium 1</span>
+                <h2>Uji Larutan &amp; Indikator Kimia Virtual (Skala pH 0 &ndash; 14)</h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted);">
+                    Pilih salah satu dari 12 larutan sehari-hari/laboratorium atau gunakan slider pH kustom, lalu celupkan berbagai indikator untuk mengamati perubahan warnanya!
+                </p>
+
+                <!-- 12 Larutan Preset -->
+                <div class="sol-preset-grid" id="sol-preset-grid">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+
+                <!-- Larutan Kustom Slider pH 0.0 - 14.0 -->
+                <div class="custom-ph-bar">
+                    <strong style="font-size: 0.84rem; color: var(--text-dark);">🎛️ Buat Larutan Kustom (Slider pH 0,0 &ndash; 14,0):</strong>
+                    <input type="range" id="custom-ph-slider" min="0" max="14" step="0.1" value="1.5" style="flex: 1; min-width: 180px; cursor: pointer;" oninput="onCustomPhSlide()">
+                    <span id="custom-ph-badge" style="background: #0f172a; color: #fef08a; padding: 0.25rem 0.75rem; border-radius: 8px; font-weight: 800; font-size: 0.84rem;">
+                        pH = 1,5
+                    </span>
+                </div>
+
+                <!-- Grid Visualisasi Gelas Kimia + Meteran pH & Ion -->
+                <div class="lab-sim-grid">
+                    <!-- Gelas Kimia & Pemilih Indikator -->
+                    <div class="beaker-stage">
+                        <div style="width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                            <span style="font-size: 0.8rem; font-weight: 800; color: #7dd3fc;" id="beaker-sol-title">Asam Lambung (HCl)</span>
+                            <span style="font-size: 0.74rem; background: rgba(255,255,255,0.12); padding: 0.2rem 0.6rem; border-radius: 6px;" id="beaker-ind-label">Indikator: Indikator Universal</span>
+                        </div>
+
+                        <svg id="beaker-svg" viewBox="0 0 320 215" width="100%" height="205">
+                            <!-- Diisi otomatis via JS -->
+                        </svg>
+
+                        <div style="width: 100%; font-size: 0.75rem; color: #94a3b8; margin-top: 0.35rem; font-weight: 700;">
+                            Pilih Indikator yang Dicelupkan:
+                        </div>
+                        <div class="ind-btn-group">
+                            <button class="ind-sel-btn active" id="ind-btn-universal" onclick="selectBeakerIndicator('universal')">🌈 Indikator Universal</button>
+                            <button class="ind-sel-btn" id="ind-btn-lakmus_merah" onclick="selectBeakerIndicator('lakmus_merah')">🟥 Kertas Lakmus Merah</button>
+                            <button class="ind-sel-btn" id="ind-btn-lakmus_biru" onclick="selectBeakerIndicator('lakmus_biru')">🟦 Kertas Lakmus Biru</button>
+                            <button class="ind-sel-btn" id="ind-btn-kunyit" onclick="selectBeakerIndicator('kunyit')">🟡 Ekstrak Kunyit</button>
+                            <button class="ind-sel-btn" id="ind-btn-kubis" onclick="selectBeakerIndicator('kubis')">🟣 Ekstrak Kubis Ungu</button>
+                            <button class="ind-sel-btn" id="ind-btn-pp" onclick="selectBeakerIndicator('pp')">💧 Fenolftalein (PP)</button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Hasil Analisis pH & Konsentrasi Ion -->
+                    <div class="meter-panel">
+                        <div>
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                                <span style="font-size: 0.8rem; font-weight: 800; color: var(--text-muted);">NILAI pH &amp; SIFAT LARUTAN</span>
+                                <span id="nature-pill" style="padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 800; background: #fee2e2; color: #991b1b;">
+                                    ASAM KUAT
+                                </span>
+                            </div>
+
+                            <div style="display: flex; align-items: baseline; gap: 0.75rem;">
+                                <span style="font-size: 2.3rem; font-weight: 900; color: var(--text-dark);" id="big-ph-readout">pH 1,5</span>
+                                <span style="font-size: 0.85rem; color: var(--text-muted);" id="sol-formula-readout">Rumus Kimia: HCl</span>
+                            </div>
+
+                            <!-- Skala Spektrum pH 0-14 -->
+                            <div class="ph-scale-wrap">
+                                <div class="ph-needle" id="ph-needle" style="left: 10.7%;">
+                                    <div class="ph-needle-badge" id="ph-needle-txt">1,5</div>
+                                    <div class="ph-needle-arrow"></div>
+                                </div>
+                                <div class="ph-spectrum-bar"></div>
+                                <div class="ph-ticks">
+                                    <span>0</span><span>2</span><span>4</span><span>6</span><span style="color: #059669;">7 (Netral)</span><span>8</span><span>10</span><span>12</span><span>14</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Konsentrasi Relatif Ion H+ vs OH- -->
+                        <div class="ion-bar-wrap">
+                            <div style="font-size: 0.78rem; font-weight: 800; color: var(--text-dark); margin-bottom: 0.5rem;">
+                                ⚛️ Perbandingan Konsentrasi Relatif Ion dalam Larutan:
+                            </div>
+                            <div class="ion-meter-row">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.77rem; font-weight: 700; color: var(--acid-main);">
+                                    <span>Ion Hidrogen (H<sup>+</sup>) &mdash; Pembawa Sifat Asam</span>
+                                    <span id="ion-h-lbl">Sangat Tinggi ([H⁺] &gt;&gt; [OH⁻])</span>
+                                </div>
+                                <div class="ion-track"><div class="ion-fill-h" id="ion-fill-h" style="width: 92%;"></div></div>
+                            </div>
+                            <div class="ion-meter-row">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.77rem; font-weight: 700; color: var(--base-main);">
+                                    <span>Ion Hidroksida (OH<sup>&minus;</sup>) &mdash; Pembawa Sifat Basa</span>
+                                    <span id="ion-oh-lbl">Sangat Rendah</span>
+                                </div>
+                                <div class="ion-track"><div class="ion-fill-oh" id="ion-fill-oh" style="width: 8%;"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Keterangan Warna Indikator -->
+                        <div id="indicator-observation-box" style="background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 11px; padding: 0.85rem; font-size: 0.84rem; color: #0c4a6e;">
+                            <!-- Diisi otomatis via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULASI 2: REAKSI PENETRALAN & TITRASI SEDERHANA -->
+            <div class="lab-box" style="background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 55%, #eff6ff 100%); border-color: #6ee7b7;">
+                <span class="pill pill-neutral">Simulasi Laboratorium 2</span>
+                <h2>Simulasi Reaksi Penetralan &amp; Titrasi Sederhana (NaOH + HCl)</h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+                    Gelas kimia mula-mula berisi <strong>20 mL larutan Asam Klorida (HCl, pH = 2,0)</strong> yang telah ditetesi Indikator Universal. Klik tombol buret untuk meneteskan larutan Basa <strong>Natrium Hidroksida (NaOH)</strong> hingga mencapai titik netral (pH = 7,0)!
+                </p>
+
+                <div class="titrasi-controls">
+                    <button class="btn-tit btn-drop1" onclick="addBaseDrop(1)">💧 Teteskan +1 mL NaOH</button>
+                    <button class="btn-tit btn-drop5" onclick="addBaseDrop(5)">💦 Teteskan +5 mL NaOH</button>
+                    <button class="btn-tit btn-tit-reset" onclick="resetTitration()">🔄 Ulangi Titrasi (0 mL NaOH)</button>
+                </div>
+
+                <div class="lab-sim-grid">
+                    <div class="beaker-stage">
+                        <svg id="titration-svg" viewBox="0 0 340 230" width="100%" height="220">
+                            <!-- Diisi otomatis via JS -->
+                        </svg>
+                    </div>
+
+                    <div class="meter-panel">
+                        <div>
+                            <h3 style="margin-bottom: 0.5rem;">Data Pengamatan Buret &amp; Gelas Reaksi</h3>
+                            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin-bottom: 0.85rem;">
+                                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.65rem; text-align: center;">
+                                    <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Volume NaOH Diteteskan</span>
+                                    <strong style="font-size: 1.15rem; color: var(--base-main);" id="tit-vol-lbl">0 mL</strong>
+                                </div>
+                                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.65rem; text-align: center;">
+                                    <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">pH Campuran</span>
+                                    <strong style="font-size: 1.15rem; color: var(--text-dark);" id="tit-ph-lbl">2,0</strong>
+                                </div>
+                                <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.65rem; text-align: center;">
+                                    <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Sifat Campuran</span>
+                                    <strong style="font-size: 0.95rem; color: var(--acid-main);" id="tit-state-lbl">Asam</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 0.95rem;">
+                            <div style="font-size: 0.75rem; color: #94a3b8; font-weight: 700; margin-bottom: 0.35rem;">PERSAMAAN REAKSI MOLEKULER:</div>
+                            <div style="font-size: 1.02rem; font-weight: 800; color: #fef08a; margin-bottom: 0.5rem;">
+                                HCl<sub>(aq)</sub> + NaOH<sub>(aq)</sub> &rarr; NaCl<sub>(aq)</sub> + H<sub>2</sub>O<sub>(l)</sub>
+                            </div>
+                            <p style="font-size: 0.82rem; color: #e2e8f0;" id="tit-desc-lbl">
+                                Gelas hanya berisi larutan asam HCl (ion H⁺ berlebih). Indikator universal berwarna merah. Tambahkan NaOH dari buret untuk menetralkannya!
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================================================
+             TAB 3: CONTOH & PEMBAHASAN SOAL (5 BUTIR TERSTRUKTUR)
+             ===================================================================== -->
+        <section id="panel-3" class="tab-panel">
+            <div class="card">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem;">
+                    <div>
+                        <span class="pill pill-base">Panduan Diskusi Kelas</span>
+                        <h2>Contoh Soal &amp; Pembahasan Terstruktur (5 Butir Soal)</h2>
+                        <p style="font-size: 0.88rem; color: var(--text-muted);">
+                            Klik tombol <strong>"Tampilkan Pembahasan"</strong> pada setiap soal untuk membahas analisis data, langkah penyelesaian, dan kesimpulan bersama siswa.
+                        </p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all" onclick="toggleAllExamples()">Buka Semua Pembahasan</button>
+                </div>
+
+                <div id="examples-container">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             TAB 4: LATIHAN SOAL INTERAKTIF (10 BUTIR PILIHAN GANDA)
+             ===================================================================== -->
+        <section id="panel-4" class="tab-panel">
+            <div class="card">
+                <span class="pill pill-neutral">Evaluasi Mandiri Siswa</span>
+                <h2>Latihan Soal Interaktif — Asam, Basa, dan Garam (10 Butir)</h2>
+                <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 1rem;">
+                    Tuliskan Nama Siswa dan Kelas terlebih dahulu, kerjakan seluruh 10 soal pilihan ganda, lalu tekan tombol <strong>"Periksa Jawaban &amp; Lihat Nilai"</strong>.
+                </p>
+
+                <!-- Identitas Siswa -->
+                <div class="student-bar">
+                    <div class="field-group">
+                        <label for="siswa-nama">Nama Siswa:</label>
+                        <input type="text" id="siswa-nama" placeholder="Ketik nama lengkapmu...">
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-kelas">Kelas:</label>
+                        <input type="text" id="siswa-kelas" placeholder="Contoh: IX-B">
+                    </div>
+                    <div class="progress-badge">
+                        Terjawab: <span id="quiz-progress-lbl">0 / 10</span>
+                    </div>
+                </div>
+
+                <!-- Navigasi Nomor Soal -->
+                <div class="q-jump-bar" id="q-jump-bar">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+
+                <!-- Banner Hasil Skor -->
+                <div class="result-banner" id="result-banner">
+                    <div>
+                        <span class="kurikulum-badge">Hasil Evaluasi IPA • Guru: Iin Indriyati</span>
+                        <h2 style="color: #ffffff; margin-top: 0.35rem;" id="result-predikat">Sangat Baik!</h2>
+                        <p style="font-size: 0.9rem; color: #f1f5f9;" id="result-student">Siswa: -</p>
+                        <p style="font-size: 0.86rem; color: #fef08a; margin-top: 0.3rem;" id="result-stats">
+                            Jawaban Benar: 0 | Jawaban Salah: 0
+                        </p>
+                    </div>
+                    <div class="score-card">
+                        <span style="font-size: 0.72rem; font-weight: 800; color: #64748b; text-transform: uppercase;">Skor Akhir</span>
+                        <span class="big-score" id="result-score">100</span>
+                        <span style="font-size: 0.75rem; font-weight: 700; color: #475569;">Skala 0 &ndash; 100</span>
+                    </div>
+                </div>
+
+                <!-- Daftar 10 Soal -->
+                <div id="quiz-list-container">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+
+                <div class="warn-banner" id="quiz-warn"></div>
+
+                <!-- Tombol Aksi -->
+                <div class="quiz-footer-btns">
+                    <button class="btn-reset-eval" onclick="resetQuiz()">🔄 Ulangi Latihan</button>
+                    <button class="btn-submit-eval" id="btn-submit-eval" onclick="gradeQuiz()">🎯 Periksa Jawaban &amp; Lihat Nilai</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================================
+         FOOTER RESMI
+         ========================================================================= -->
+    <footer>
+        <div class="container">
+            <p><strong>Bahan Ajar IPA Terpadu Kelas IX SMP (Fase D) — Asam, Basa, dan Garam</strong> • Guru: <strong>Iin Indriyati</strong></p>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIKA INTERAKTIF, LABORATORIUM VIRTUAL pH & EVALUASI
+         ========================================================================= -->
+    <script>
+        // =========================================================================
+        // 1. NAVIGASI TAB & PELACAK PROGRES MODUL
+        // =========================================================================
+        const visitedTabs = new Set([1]);
+
+        function switchTab(idx) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`panel-${i}`).classList.remove('active');
+                document.getElementById(`tab-btn-${i}`).classList.remove('active');
+            }
+            document.getElementById(`panel-${idx}`).classList.add('active');
+            document.getElementById(`tab-btn-${idx}`).classList.add('active');
+
+            visitedTabs.add(idx);
+            visitedTabs.forEach(t => {
+                document.getElementById(`tab-btn-${t}`).classList.add('visited');
+                document.getElementById(`chk-${t}`).textContent = '✓';
+            });
+
+            const pct = (visitedTabs.size / 4) * 100;
+            document.getElementById('module-progress-fill').style.width = `${pct}%`;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function fmtID(num, dec = 1) {
+            return num.toFixed(dec).replace('.', ',');
+        }
+
+        function resetAllProgress() {
+            visitedTabs.clear();
+            visitedTabs.add(1);
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const chk = document.getElementById(`chk-${i}`);
+                if (i === 1) {
+                    btn.classList.add('visited');
+                    chk.textContent = '✓';
+                } else {
+                    btn.classList.remove('visited');
+                    chk.textContent = String(i);
+                }
+            }
+            document.getElementById('module-progress-fill').style.width = '25%';
+            selectPresetSolution(0);
+            selectBeakerIndicator('universal');
+            resetTitration();
+            resetQuiz();
+            switchTab(1);
+        }
+
+        // =========================================================================
+        // 2. TAB 1: INDIKATOR BUATAN & ALAMI (KARTU FLIP INTERAKTIF)
+        // =========================================================================
+        const indicatorData = {
+            buatan: [
+                {
+                    name: "Kertas Lakmus Merah & Biru",
+                    subtitle: "Indikator kertas praktis untuk membedakan asam, netral, dan basa.",
+                    acidColor: "Merah (Lakmus biru → merah)",
+                    acidBg: "#fee2e2", acidTxt: "#991b1b",
+                    baseColor: "Biru (Lakmus merah → biru)",
+                    baseBg: "#dbeafe", baseTxt: "#1e3a8a",
+                    detail: "Pada larutan netral (pH 7), lakmus merah tetap merah dan lakmus biru tetap biru. Lakmus tidak dapat mengukur nilai angka pH secara tepat."
+                },
+                {
+                    name: "Indikator Universal",
+                    subtitle: "Campuran beberapa indikator yang menghasilkan spektrum warna pada tiap angka pH.",
+                    acidColor: "Merah – Oranye – Kuning",
+                    acidBg: "#ffedd5", acidTxt: "#9a3412",
+                    baseColor: "Biru – Nila – Ungu",
+                    baseBg: "#e0e7ff", baseTxt: "#3730a3",
+                    detail: "Pada pH 7 (netral) berwarna hijau. Perubahan warnanya dicocokkan dengan pita standar warna pH 0–14 sehingga dapat memperkirakan kekuatan asam/basa."
+                },
+                {
+                    name: "Larutan Fenolftalein (PP)",
+                    subtitle: "Indikator cair yang umum dipakai pada percobaan titrasi asam-basa.",
+                    acidColor: "Tidak Berwarna (Bening)",
+                    acidBg: "#f1f5f9", acidTxt: "#334155",
+                    baseColor: "Merah Muda / Magenta (pH > 8,3)",
+                    baseBg: "#fce7f3", baseTxt: "#9d174d",
+                    detail: "Fenolftalein tetap tidak berwarna pada larutan asam maupun netral (pH 0–8,2), dan berubah menjadi merah muda terang saat larutan bersifat basa."
+                },
+                {
+                    name: "Larutan Metil Jingga (MO)",
+                    subtitle: "Indikator cair dengan trayek perubahan warna pada rentang pH 3,1 – 4,4.",
+                    acidColor: "Merah (pH < 3,1)",
+                    acidBg: "#fee2e2", acidTxt: "#991b1b",
+                    baseColor: "Kuning (pH > 4,4)",
+                    baseBg: "#fef9c3", baseTxt: "#854d0e",
+                    detail: "Berwarna merah pada asam kuat, jingga pada pH 3,1–4,4, dan berwarna kuning cerah pada asam sangat lemah, netral, maupun basa."
+                },
+                {
+                    name: "pH Meter Digital",
+                    subtitle: "Alat ukur elektronik dengan elektroda sensor ion H⁺.",
+                    acidColor: "Angka Layar < 7,00",
+                    acidBg: "#fee2e2", acidTxt: "#991b1b",
+                    baseColor: "Angka Layar > 7,00",
+                    baseBg: "#dbeafe", baseTxt: "#1e3a8a",
+                    detail: "Memberikan pembacaan angka pH paling akurat dan cepat (hingga 2 angka di belakang koma) tanpa dipengaruhi warna asli larutan sampel."
+                }
+            ],
+            alami: [
+                {
+                    name: "Ekstrak Kunyit (Curcuma)",
+                    subtitle: "Mengandung senyawa kurkumin berwarna kuning cerah.",
+                    acidColor: "Kuning Terang / Kuning Cerah",
+                    acidBg: "#fef08a", acidTxt: "#854d0e",
+                    baseColor: "Merah Bata / Cokelat Kemerahan",
+                    baseBg: "#ffedd5", baseTxt: "#9a3412",
+                    detail: "Saat dicampurkan ke larutan asam (cuka/jeruk) warnanya tetap kuning cerah, sedangkan pada basa (air sabun/kapur) berubah drastis menjadi merah kecokelatan."
+                },
+                {
+                    name: "Ekstrak Kubis Ungu (Kol Ungu)",
+                    subtitle: "Kaya pigmen antosianin yang sangat peka terhadap perubahan pH.",
+                    acidColor: "Merah Muda / Merah Cerah",
+                    acidBg: "#ffe4e6", acidTxt: "#9f1239",
+                    baseColor: "Hijau Kebiruan → Kuning (Basa Kuat)",
+                    baseBg: "#ccfbf1", baseTxt: "#115e59",
+                    detail: "Kubis ungu berfungsi seperti indikator universal alami: merah pada asam, ungu pada netral, biru-hijau pada basa lemah, dan kuning pada basa kuat."
+                },
+                {
+                    name: "Ekstrak Bunga Sepatu",
+                    subtitle: "Kelopak bunga merah tua yang mudah diekstrak dengan air hangat.",
+                    acidColor: "Merah Cerah / Merah Muda",
+                    acidBg: "#fee2e2", acidTxt: "#991b1b",
+                    baseColor: "Hijau Tua / Hijau Lumut",
+                    baseBg: "#dcfce7", baseTxt: "#166534",
+                    detail: "Pigmen antosianin pada bunga sepatu menghasilkan warna merah menyala di lingkungan asam dan berubah hijau di lingkungan basa."
+                },
+                {
+                    name: "Ekstrak Kulit Manggis",
+                    subtitle: "Ekstrak alami berwarna ungu kemerahan dari kulit buah manggis.",
+                    acidColor: "Cokelat Kemerahan",
+                    acidBg: "#fed7aa", acidTxt: "#9a3412",
+                    baseColor: "Biru Kehitaman / Hijau Gelap",
+                    baseBg: "#dbeafe", baseTxt: "#1e3a8a",
+                    detail: "Pada larutan netral berwarna ungu, pada asam berubah cokelat kemerahan, dan pada basa berubah menjadi biru gelap kehitaman."
+                }
+            ]
+        };
+
+        let currentIndCategory = 'buatan';
+
+        function switchIndSubTab(cat) {
+            currentIndCategory = cat;
+            document.getElementById('sub-ind-buatan').classList.toggle('active', cat === 'buatan');
+            document.getElementById('sub-ind-alami').classList.toggle('active', cat === 'alami');
+            renderIndicatorCards();
+        }
+
+        function renderIndicatorCards() {
+            const grid = document.getElementById('ind-cards-grid');
+            const list = indicatorData[currentIndCategory];
+            grid.innerHTML = list.map((item, idx) => `
+                <div class="ind-flip-card" id="ind-card-${idx}" onclick="toggleIndCard(${idx})">
+                    <h3>${item.name}</h3>
+                    <p style="font-size: 0.81rem; margin-top: 0.2rem; opacity: 0.9;">${item.subtitle}</p>
+                    <div class="color-swatch-row">
+                        <span class="swatch-pill" style="background: ${item.acidBg}; color: ${item.acidTxt};">Asam: ${item.acidColor}</span>
+                        <span class="swatch-pill" style="background: ${item.baseBg}; color: ${item.baseTxt};">Basa: ${item.baseColor}</span>
+                    </div>
+                    <div id="ind-detail-${idx}" style="display: none; margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(255,255,255,0.2); font-size: 0.81rem; color: #e2e8f0;">
+                        💡 ${item.detail}
+                    </div>
+                    <span style="display: block; font-size: 0.72rem; font-weight: 700; margin-top: 0.55rem; color: #2563eb;" id="ind-hint-${idx}">
+                        👆 Klik kartu untuk penjelasan detail
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function toggleIndCard(idx) {
+            const card = document.getElementById(`ind-card-${idx}`);
+            const detail = document.getElementById(`ind-detail-${idx}`);
+            const hint = document.getElementById(`ind-hint-${idx}`);
+            const isFlipped = card.classList.toggle('flipped');
+            detail.style.display = isFlipped ? 'block' : 'none';
+            hint.style.color = isFlipped ? '#fde047' : '#2563eb';
+            hint.textContent = isFlipped ? '↩️ Klik untuk menutup detail' : '👆 Klik kartu untuk penjelasan detail';
+        }
+
+        // =========================================================================
+        // 3. TAB 1: REAKSI PENETRALAN INTERAKTIF
+        // =========================================================================
+        const neutralReactions = [
+            {
+                title: "1. Reaksi Penetralan Dasar di Laboratorium",
+                eq: "<span style='color:#fca5a5;'>HCl</span> (Asam Klorida) + <span style='color:#93c5fd;'>NaOH</span> (Natrium Hidroksida) &rarr; <span style='color:#6ee7b7;'>NaCl</span> (Garam Dapur) + H<sub>2</sub>O (Air)",
+                desc: "Ion H⁺ dari asam klorida bereaksi dengan ion OH⁻ dari natrium hidroksida membentuk air netral (H₂O), sedangkan ion Na⁺ dan Cl⁻ membentuk garam dapur (NaCl) yang aman dan tidak bersifat korosif maupun kaustik."
+            },
+            {
+                title: "2. Pengobatan Sakit Maag dengan Obat Antasida",
+                eq: "<span style='color:#fca5a5;'>2 HCl</span> (Asam Lambung) + <span style='color:#93c5fd;'>Mg(OH)<sub>2</sub></span> (Antasida) &rarr; <span style='color:#6ee7b7;'>MgCl<sub>2</sub></span> (Garam) + 2 H<sub>2</sub>O",
+                desc: "Sakit maag terjadi akibat produksi asam lambung (HCl) berlebihan. Obat maag mengandung basa lemah Magnesium Hidroksida Mg(OH)₂ atau Aluminium Hidroksida Al(OH)₃ untuk menetralkan kelebihan asam lambung menjadi garam dan air."
+            },
+            {
+                title: "3. Penetralan Tanah Pertanian yang Terlalu Asam",
+                eq: "<span style='color:#fca5a5;'>H<sub>2</sub>SO<sub>4</sub></span> (Asam Tanah/Hujan Asam) + <span style='color:#93c5fd;'>CaO / Ca(OH)<sub>2</sub></span> (Kapur Pertanian) &rarr; <span style='color:#6ee7b7;'>CaSO<sub>4</sub></span> + H<sub>2</sub>O",
+                desc: "Tanah gambut atau tanah yang terkena hujan asam memiliki pH rendah sehingga tanaman sulit tumbuh. Petani menaburkan kapur tohor (CaO) atau kapur pertanian (CaCO₃ / Ca(OH)₂) yang bersifat basa untuk menaikkan pH tanah menjadi netral."
+            },
+            {
+                title: "4. Penanganan Sengatan Lebah vs Sengatan Tawon",
+                eq: "Sengatan Lebah (<span style='color:#fca5a5;'>Asam Formiat</span>) &rarr; Oleskan <span style='color:#93c5fd;'>Baking Soda (NaHCO<sub>3</sub>)</span> &nbsp;|&nbsp; Sengatan Tawon (<span style='color:#93c5fd;'>Basa</span>) &rarr; Oleskan <span style='color:#fca5a5;'>Cuka (CH<sub>3</sub>COOH)</span>",
+                desc: "Bisa sengatan lebah mengandung asam metanoat/formiat sehingga dinetralkan menggunakan pasta soda kue (basa lemah). Sebaliknya, sengatan tawon bersifat basa sehingga dinetralkan dengan larutan cuka dapur (asam lemah)."
+            }
+        ];
+
+        function selectNeutralRx(idx) {
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`rx-btn-${i}`).classList.toggle('active', i === idx);
+            }
+            const item = neutralReactions[idx];
+            document.getElementById('rx-display-box').innerHTML = `
+                <div style="font-size: 0.82rem; font-weight: 800; color: #6ee7b7; margin-bottom: 0.45rem;">${item.title}</div>
+                <div class="rx-equation">${item.eq}</div>
+                <p style="font-size: 0.85rem; color: #e2e8f0;">${item.desc}</p>
+            `;
+        }
+
+        // =========================================================================
+        // 4. TAB 2 - SIMULASI 1: LABORATORIUM VIRTUAL pH & INDIKATOR
+        // =========================================================================
+        const presetSolutions = [
+            { name: "Asam Lambung", formula: "HCl", ph: 1.5, baseColor: "rgba(254, 202, 202, 0.55)" },
+            { name: "Air Jeruk Lemon", formula: "Asam Sitrat (C₆H₈O₇)", ph: 2.3, baseColor: "rgba(254, 240, 138, 0.65)" },
+            { name: "Cuka Dapur", formula: "CH₃COOH", ph: 3.0, baseColor: "rgba(226, 232, 240, 0.5)" },
+            { name: "Hujan Asam", formula: "H₂SO₃ / HNO₃", ph: 4.5, baseColor: "rgba(186, 230, 253, 0.5)" },
+            { name: "Susu Sapi Segar", formula: "Asam Laktat", ph: 6.5, baseColor: "rgba(248, 250, 252, 0.9)" },
+            { name: "Air Murni (Akuades)", formula: "H₂O", ph: 7.0, baseColor: "rgba(186, 230, 253, 0.45)" },
+            { name: "Darah Manusia", formula: "Larutan Penyangga", ph: 7.4, baseColor: "rgba(239, 68, 68, 0.65)" },
+            { name: "Larutan Baking Soda", formula: "NaHCO₃", ph: 8.5, baseColor: "rgba(224, 242, 254, 0.55)" },
+            { name: "Obat Maag (Antasida)", formula: "Mg(OH)₂", ph: 10.0, baseColor: "rgba(241, 245, 249, 0.85)" },
+            { name: "Air Sabun", formula: "Garam Basa Lemak", ph: 11.0, baseColor: "rgba(191, 219, 254, 0.6)" },
+            { name: "Pemutih Pakaian", formula: "NaClO", ph: 12.5, baseColor: "rgba(254, 249, 195, 0.5)" },
+            { name: "Larutan Soda Api", formula: "NaOH", ph: 13.5, baseColor: "rgba(224, 231, 255, 0.5)" }
+        ];
+
+        let currentSolName = presetSolutions[0].name;
+        let currentSolFormula = presetSolutions[0].formula;
+        let currentPh = presetSolutions[0].ph;
+        let currentBaseLiquid = presetSolutions[0].baseColor;
+        let currentBeakerIndicator = 'universal';
+
+        function renderPresetButtons() {
+            const grid = document.getElementById('sol-preset-grid');
+            grid.innerHTML = presetSolutions.map((s, idx) => `
+                <button class="sol-chip ${idx === 0 ? 'active' : ''}" id="sol-chip-${idx}" onclick="selectPresetSolution(${idx})">
+                    <strong>${s.name}</strong>
+                    <span>pH ${fmtID(s.ph, 1)} • ${s.ph < 7 ? 'Asam' : (s.ph === 7 ? 'Netral' : 'Basa')}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectPresetSolution(idx) {
+            document.querySelectorAll('.sol-chip').forEach((c, i) => c.classList.toggle('active', i === idx));
+            const s = presetSolutions[idx];
+            currentSolName = s.name;
+            currentSolFormula = s.formula;
+            currentPh = s.ph;
+            currentBaseLiquid = s.baseColor;
+
+            document.getElementById('custom-ph-slider').value = s.ph;
+            document.getElementById('custom-ph-badge').textContent = `pH = ${fmtID(s.ph, 1)}`;
+            updateBeakerLab();
+        }
+
+        function onCustomPhSlide() {
+            document.querySelectorAll('.sol-chip').forEach(c => c.classList.remove('active'));
+            const val = parseFloat(document.getElementById('custom-ph-slider').value);
+            currentSolName = "Larutan Kustom Siswa";
+            currentSolFormula = val < 7 ? "Larutan Asam (Ion H⁺ dominan)" : (val === 7 ? "Larutan Netral ([H⁺] = [OH⁻])" : "Larutan Basa (Ion OH⁻ dominan)");
+            currentPh = val;
+            currentBaseLiquid = "rgba(186, 230, 253, 0.5)";
+            document.getElementById('custom-ph-badge').textContent = `pH = ${fmtID(val, 1)}`;
+            updateBeakerLab();
+        }
+
+        function selectBeakerIndicator(indKey) {
+            currentBeakerIndicator = indKey;
+            ['universal', 'lakmus_merah', 'lakmus_biru', 'kunyit', 'kubis', 'pp'].forEach(k => {
+                document.getElementById(`ind-btn-${k}`).classList.toggle('active', k === indKey);
+            });
+            updateBeakerLab();
+        }
+
+        function getUniversalColor(ph) {
+            if (ph < 2.0) return "#dc2626";      // Merah tua
+            if (ph < 3.5) return "#ea580c";      // Oranye
+            if (ph < 5.5) return "#f59e0b";      // Kuning oranye
+            if (ph < 6.7) return "#eab308";      // Kuning kehijauan
+            if (ph <= 7.3) return "#10b981";     // Hijau netral
+            if (ph < 9.0) return "#06b6d4";      // Biru kehijauan
+            if (ph < 11.5) return "#2563eb";     // Biru
+            return "#6d28d9";                    // Ungu tua
+        }
+
+        function updateBeakerLab() {
+            const ph = currentPh;
+            document.getElementById('beaker-sol-title').textContent = currentSolName;
+            document.getElementById('big-ph-readout').textContent = `pH ${fmtID(ph, 1)}`;
+            document.getElementById('sol-formula-readout').textContent = `Senyawa: ${currentSolFormula}`;
+
+            // Jarum Skala pH
+            const leftPct = (ph / 14) * 100;
+            document.getElementById('ph-needle').style.left = `${leftPct}%`;
+            document.getElementById('ph-needle-txt').textContent = fmtID(ph, 1);
+
+            // Badge Sifat Larutan
+            const naturePill = document.getElementById('nature-pill');
+            if (ph < 3.5) {
+                naturePill.textContent = "ASAM KUAT";
+                naturePill.style.background = "#fee2e2";
+                naturePill.style.color = "#991b1b";
+            } else if (ph < 6.8) {
+                naturePill.textContent = "ASAM LEMAH";
+                naturePill.style.background = "#ffedd5";
+                naturePill.style.color = "#9a3412";
+            } else if (ph <= 7.2) {
+                naturePill.textContent = "NETRAL (pH ≈ 7)";
+                naturePill.style.background = "#d1fae5";
+                naturePill.style.color = "#065f46";
+            } else if (ph < 11.0) {
+                naturePill.textContent = "BASA LEMAH";
+                naturePill.style.background = "#dbeafe";
+                naturePill.style.color = "#1e3a8a";
+            } else {
+                naturePill.textContent = "BASA KUAT";
+                naturePill.style.background = "#ede9fe";
+                naturePill.style.color = "#5b21b6";
+            }
+
+            // Konsentrasi Relatif Ion H+ vs OH-
+            const hPct = Math.round(((14 - ph) / 14) * 90 + 5);
+            const ohPct = 100 - hPct;
+            document.getElementById('ion-fill-h').style.width = `${hPct}%`;
+            document.getElementById('ion-fill-oh').style.width = `${ohPct}%`;
+
+            if (ph < 6.8) {
+                document.getElementById('ion-h-lbl').textContent = "Dominan ([H⁺] > [OH⁻])";
+                document.getElementById('ion-oh-lbl').textContent = "Rendah";
+            } else if (ph <= 7.2) {
+                document.getElementById('ion-h-lbl').textContent = "Seimbang ([H⁺] = [OH⁻])";
+                document.getElementById('ion-oh-lbl').textContent = "Seimbang ([OH⁻] = [H⁺])";
+            } else {
+                document.getElementById('ion-h-lbl').textContent = "Rendah";
+                document.getElementById('ion-oh-lbl').textContent = "Dominan ([OH⁻] > [H⁺])";
+            }
+
+            // Visual Gelas Kimia & Efek Indikator
+            let liquidColor = currentBaseLiquid;
+            let stripHtml = "";
+            let indTitle = "";
+            let obsText = "";
+
+            if (currentBeakerIndicator === 'universal') {
+                indTitle = "Indikator: Indikator Universal";
+                liquidColor = getUniversalColor(ph);
+                const descColor = ph < 3.5 ? "merah" : (ph < 6.7 ? "oranye/kuning" : (ph <= 7.3 ? "hijau netral" : (ph < 11.5 ? "biru" : "ungu tua")));
+                obsText = `<strong>Hasil Uji Indikator Universal:</strong> Larutan berubah warna menjadi <strong>${descColor}</strong> sesuai pita skala pH ${fmtID(ph, 1)}.`;
+            } else if (currentBeakerIndicator === 'lakmus_merah') {
+                indTitle = "Indikator: Kertas Lakmus Merah";
+                const bottomColor = ph > 7.2 ? "#2563eb" : "#ef4444";
+                stripHtml = `
+                    <rect x="150" y="25" width="20" height="80" rx="3" fill="#ef4444" stroke="#fff" stroke-width="1" />
+                    <rect x="150" y="105" width="20" height="65" rx="3" fill="${bottomColor}" stroke="#fff" stroke-width="1" />
+                `;
+                obsText = ph > 7.2
+                    ? `<strong>Hasil Uji Lakmus Merah:</strong> Bagian kertas yang tercelup berubah menjadi <strong>BIRU</strong>! Ini membuktikan larutan bersifat <strong>BASA</strong>.`
+                    : `<strong>Hasil Uji Lakmus Merah:</strong> Kertas lakmus merah <strong>TETAP MERAH</strong> (tidak berubah warna), menandakan larutan bersifat <strong>${ph < 6.8 ? 'ASAM' : 'NETRAL'}</strong>.`;
+            } else if (currentBeakerIndicator === 'lakmus_biru') {
+                indTitle = "Indikator: Kertas Lakmus Biru";
+                const bottomColor = ph < 6.8 ? "#ef4444" : "#2563eb";
+                stripHtml = `
+                    <rect x="150" y="25" width="20" height="80" rx="3" fill="#2563eb" stroke="#fff" stroke-width="1" />
+                    <rect x="150" y="105" width="20" height="65" rx="3" fill="${bottomColor}" stroke="#fff" stroke-width="1" />
+                `;
+                obsText = ph < 6.8
+                    ? `<strong>Hasil Uji Lakmus Biru:</strong> Bagian kertas yang tercelup berubah menjadi <strong>MERAH</strong>! Ini membuktikan larutan bersifat <strong>ASAM</strong>.`
+                    : `<strong>Hasil Uji Lakmus Biru:</strong> Kertas lakmus biru <strong>TETAP BIRU</strong> (tidak berubah warna), menandakan larutan bersifat <strong>${ph > 7.2 ? 'BASA' : 'NETRAL'}</strong>.`;
+            } else if (currentBeakerIndicator === 'kunyit') {
+                indTitle = "Indikator: Ekstrak Kunyit (Alami)";
+                liquidColor = ph > 7.3 ? "#b45309" : "#facc15";
+                obsText = ph > 7.3
+                    ? `<strong>Hasil Uji Ekstrak Kunyit:</strong> Warna larutan berubah menjadi <strong>MERAH BATA / COKELAT KEMERAHAN</strong> karena senyawa kurkumin bereaksi dengan larutan basa.`
+                    : `<strong>Hasil Uji Ekstrak Kunyit:</strong> Warna larutan tetap <strong>KUNING CERAH</strong> (menunjukkan sifat asam atau netral).`;
+            } else if (currentBeakerIndicator === 'kubis') {
+                indTitle = "Indikator: Ekstrak Kubis Ungu (Alami)";
+                if (ph < 4.5) liquidColor = "#e11d48";
+                else if (ph < 6.7) liquidColor = "#c026d3";
+                else if (ph <= 7.3) liquidColor = "#7c3aed";
+                else if (ph < 10.5) liquidColor = "#0d9488";
+                else liquidColor = "#eab308";
+                obsText = `<strong>Hasil Uji Ekstrak Kubis Ungu:</strong> Pigmen antosianin berubah warna menjadi <strong>${ph < 6.7 ? 'Merah Muda / Ungu Kemerahan (Asam)' : (ph <= 7.3 ? 'Ungu (Netral)' : (ph < 10.5 ? 'Hijau Kebiruan (Basa Lemah)' : 'Kuning Kehijauan (Basa Kuat)'))}</strong>.`;
+            } else if (currentBeakerIndicator === 'pp') {
+                indTitle = "Indikator: Larutan Fenolftalein (PP)";
+                liquidColor = ph >= 8.3 ? "#ec4899" : currentBaseLiquid;
+                obsText = ph >= 8.3
+                    ? `<strong>Hasil Uji Fenolftalein (PP):</strong> Larutan berubah menjadi <strong>MERAH MUDA TERANG (MAGENTA)</strong> karena pH larutan &ge; 8,3 (bersifat basa).`
+                    : `<strong>Hasil Uji Fenolftalein (PP):</strong> Larutan <strong>TIDAK MENGALAMI PERUBAHAN WARNA (TETAP BENING)</strong> karena pH &lt; 8,3 (asam/netral/basa sangat lemah).`;
+            }
+
+            document.getElementById('beaker-ind-label').textContent = indTitle;
+            document.getElementById('indicator-observation-box').innerHTML = obsText;
+
+            const svg = document.getElementById('beaker-svg');
+            svg.innerHTML = `
+                <!-- Cairan di dalam Gelas Kimia -->
+                <rect x="92" y="92" width="136" height="96" rx="6" fill="${liquidColor}" />
+                <!-- Strip Kertas Lakmus (jika dipilih) -->
+                ${stripHtml}
+                <!-- Dinding Gelas Kimia -->
+                <path d="M 85 45 L 90 45 L 90 185 Q 90 192 98 192 L 222 192 Q 230 192 230 185 L 230 45 L 235 45"
+                      fill="none" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round" />
+                <!-- Garis Takaran Volume -->
+                <line x1="90" y1="155" x2="108" y2="155" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+                <text x="113" y="159" fill="rgba(255,255,255,0.8)" font-size="10">100 mL</text>
+                <line x1="90" y1="115" x2="108" y2="115" stroke="rgba(255,255,255,0.6)" stroke-width="2" />
+                <text x="113" y="119" fill="rgba(255,255,255,0.8)" font-size="10">200 mL</text>
+            `;
+        }
+
+        // =========================================================================
+        // 5. TAB 2 - SIMULASI 2: REAKSI PENETRALAN & TITRASI SEDERHANA
+        // =========================================================================
+        let naohAdded = 0; // mL (Titik ekuivalen pada 20 mL NaOH)
+
+        function addBaseDrop(ml) {
+            naohAdded = Math.min(40, naohAdded + ml);
+            updateTitrationView(true);
+        }
+
+        function resetTitration() {
+            naohAdded = 0;
+            updateTitrationView(false);
+        }
+
+        function updateTitrationView(showDrop) {
+            // Kurva pH titrasi HCl 20 mL + NaOH (0 s.d. 40 mL, netral tepat di 20 mL)
+            let ph = 2.0;
+            if (naohAdded === 0) ph = 2.0;
+            else if (naohAdded < 15) ph = 2.0 + (naohAdded / 15) * 1.2;
+            else if (naohAdded < 19) ph = 3.2 + ((naohAdded - 15) / 4) * 1.6;
+            else if (naohAdded === 19) ph = 5.4;
+            else if (naohAdded === 20) ph = 7.0;
+            else if (naohAdded === 21) ph = 8.6;
+            else if (naohAdded <= 25) ph = 8.6 + ((naohAdded - 21) / 4) * 1.8;
+            else ph = 10.4 + ((naohAdded - 25) / 15) * 1.8;
+
+            document.getElementById('tit-vol-lbl').textContent = `${naohAdded} mL`;
+            document.getElementById('tit-ph-lbl').textContent = fmtID(ph, 1);
+
+            const stateLbl = document.getElementById('tit-state-lbl');
+            const descLbl = document.getElementById('tit-desc-lbl');
+
+            if (naohAdded < 20) {
+                stateLbl.textContent = "Asam (H⁺ sisa)";
+                stateLbl.style.color = "#dc2626";
+                descLbl.textContent = `Sebagian ion H⁺ telah dinetralkan oleh ${naohAdded} mL NaOH menjadi air (H₂O) dan garam NaCl, namun ion H⁺ masih tersisa. Tambahkan lagi hingga 20 mL untuk mencapai titik netral!`;
+            } else if (naohAdded === 20) {
+                stateLbl.textContent = "NETRAL (pH 7,0)";
+                stateLbl.style.color = "#059669";
+                descLbl.textContent = "🎉 TITIK NETRAL TERCAPAI! Seluruh 20 mL HCl tepat bereaksi dengan 20 mL NaOH membentuk larutan garam netral (NaCl + H₂O). Indikator universal berubah menjadi HIJAU!";
+            } else {
+                stateLbl.textContent = "Basa (OH⁻ berlebih)";
+                stateLbl.style.color = "#2563eb";
+                descLbl.textContent = `Penambahan NaOH melewati titik netral (20 mL) sehingga terdapat kelebihan ion OH⁻ di dalam gelas. Campuran berubah menjadi larutan BASA (biru/ungu).`;
+            }
+
+            const mixColor = getUniversalColor(ph);
+            const liqHeight = 52 + (naohAdded / 40) * 38;
+            const liqY = 212 - liqHeight;
+            const buretFillH = Math.max(8, 56 - (naohAdded / 40) * 48);
+            const buretFillY = 18 + (56 - buretFillH);
+
+            const svg = document.getElementById('titration-svg');
+            svg.innerHTML = `
+                <!-- Buret Bercabang di Atas -->
+                <rect x="158" y="14" width="24" height="64" rx="3" fill="none" stroke="#cbd5e1" stroke-width="2.5" />
+                <rect x="160" y="${buretFillY}" width="20" height="${buretFillH}" fill="#38bdf8" />
+                <rect x="150" y="78" width="40" height="8" rx="3" fill="#f59e0b" />
+                <line x1="170" y1="86" x2="170" y2="104" stroke="#cbd5e1" stroke-width="4" />
+                <text x="192" y="45" fill="#7dd3fc" font-size="11" font-weight="bold">Buret NaOH</text>
+                <text x="192" y="60" fill="#e2e8f0" font-size="10">Sisa: ${40 - naohAdded} mL</text>
+
+                <!-- Tetesan NaOH Jatuh -->
+                ${showDrop ? `<circle cx="170" cy="116" r="4.5" fill="#38bdf8" />` : ''}
+
+                <!-- Cairan Campuran di Gelas Kimia -->
+                <rect x="112" y="${liqY}" width="116" height="${liqHeight}" rx="5" fill="${mixColor}" />
+                <path d="M 105 122 L 110 122 L 110 208 Q 110 214 118 214 L 222 214 Q 230 214 230 208 L 230 122 L 235 122"
+                      fill="none" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+                <text x="170" y="198" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">
+                    20 mL HCl + ${naohAdded} mL NaOH
+                </text>
+            `;
+        }
+
+        // =========================================================================
+        // 6. TAB 3: CONTOH SOAL & PEMBAHASAN TERSTRUKTUR (5 BUTIR)
+        // =========================================================================
+        const examplesData = [
+            {
+                num: 1,
+                topic: "Identifikasi Sifat Larutan Menggunakan Kertas Lakmus",
+                q: "Empat buah tabung reaksi berisi larutan P, Q, R, dan S diuji menggunakan kertas lakmus merah dan kertas lakmus biru dengan hasil pengamatan sebagai berikut:\n• Larutan P: Lakmus merah → tetap merah; Lakmus biru → berubah merah\n• Larutan Q: Lakmus merah → berubah biru; Lakmus biru → tetap biru\n• Larutan R: Lakmus merah → tetap merah; Lakmus biru → tetap biru\n• Larutan S: Lakmus merah → berubah biru; Lakmus biru → tetap biru\n\nTentukan sifat masing-masing larutan P, Q, R, dan S, serta berikan satu contoh senyawa kimia untuk tiap larutan tersebut!",
+                analisis: "Prinsip kertas lakmus:\n• Larutan ASAM memerahkan lakmus biru (merah tetap merah, biru → merah).\n• Larutan BASA membirukan lakmus merah (merah → biru, biru tetap biru).\n• Larutan NETRAL tidak mengubah warna kedua kertas lakmus.",
+                langkah: "• Larutan P mengubah lakmus biru menjadi merah → bersifat ASAM (contoh: HCl atau CH₃COOH).\n• Larutan Q mengubah lakmus merah menjadi biru → bersifat BASA (contoh: NaOH atau Ca(OH)₂).\n• Larutan R tidak mengubah lakmus merah maupun biru → bersifat NETRAL (contoh: air murni H₂O atau garam dapur NaCl).\n• Larutan S mengubah lakmus merah menjadi biru → bersifat BASA (contoh: NH₄OH atau Mg(OH)₂).",
+                kesimpulan: "P = Asam (HCl), Q = Basa (NaOH), R = Netral (NaCl), dan S = Basa (NH₄OH)."
+            },
+            {
+                num: 2,
+                topic: "Analisis Tabel Hasil Uji Indikator Alami",
+                q: "Sekelompok siswa kelas IX melakukan percobaan menguji ekstrak kulit manggis dan ekstrak kunyit pada dua sampel air sungai (Sampel X dan Sampel Y) di sekitar kawasan industri:\n• Sampel X: ditetesi ekstrak kulit manggis berwarna cokelat kemerahan; ditetesi ekstrak kunyit berwarna kuning cerah.\n• Sampel Y: ditetesi ekstrak kulit manggis berwarna biru kehitaman; ditetesi ekstrak kunyit berwarna merah bata kecokelatan.\n\nAnalisislah sifat asam-basa kedua sampel air sungai tersebut!",
+                analisis: "Karakteristik indikator alami:\n• Ekstrak kunyit berwarna kuning cerah pada larutan asam/netral dan berubah merah bata/kecokelatan pada basa.\n• Ekstrak kulit manggis berwarna cokelat kemerahan pada asam dan biru kehitaman pada basa.",
+                langkah: "1. Sampel X menghasilkan warna cokelat kemerahan pada kulit manggis dan kuning cerah pada kunyit → menunjukkan pencemaran limbah ASAM (pH < 7).\n2. Sampel Y menghasilkan warna biru kehitaman pada kulit manggis dan merah bata pada kunyit → menunjukkan pencemaran limbah BASA (pH > 7).",
+                kesimpulan: "Sampel air X bersifat ASAM (pH < 7), sedangkan sampel air Y bersifat BASA (pH > 7)."
+            },
+            {
+                num: 3,
+                topic: "Penentuan Skala pH, Kekuatan Asam-Basa & Konsentrasi Ion",
+                q: "Perhatikan data pengukuran pH lima jenis larutan berikut:\n• Larutan K: pH = 1,2\n• Larutan L: pH = 5,8\n• Larutan M: pH = 7,0\n• Larutan N: pH = 8,4\n• Larutan O: pH = 13,2\n\nTentukan:\na. Larutan mana yang bersifat asam kuat dan basa kuat?\nb. Larutan mana yang memiliki konsentrasi ion H⁺ paling tinggi, serta larutan mana yang memiliki konsentrasi ion OH⁻ paling tinggi?",
+                analisis: "Skala pH berkisar antara 0 sampai 14:\n• Semakin kecil nilai pH (mendekati 0), semakin kuat sifat asam dan semakin tinggi konsentrasi ion H⁺.\n• Semakin besar nilai pH (mendekati 14), semakin kuat sifat basa dan semakin tinggi konsentrasi ion OH⁻.",
+                langkah: "a. Larutan K (pH = 1,2) jauh di bawah 7 → Asam Kuat. Larutan O (pH = 13,2) jauh di atas 7 → Basa Kuat.\nb. Konsentrasi ion H⁺ tertinggi dimiliki oleh asam paling kuat yaitu Larutan K (pH = 1,2). Konsentrasi ion OH⁻ tertinggi dimiliki oleh basa paling kuat yaitu Larutan O (pH = 13,2).",
+                kesimpulan: "a. Asam kuat = Larutan K; Basa kuat = Larutan O.   b. Ion H⁺ tertinggi = K; Ion OH⁻ tertinggi = O."
+            },
+            {
+                num: 4,
+                topic: "Reaksi Penetralan & Pembentukan Senyawa Garam",
+                q: "Lengkapilah persamaan reaksi penetralan berikut dan sebutkan nama senyawa garam yang terbentuk:\na. HCl + KOH → .......... + H₂O\nb. H₂SO₄ + 2 NaOH → .......... + 2 H₂O",
+                analisis: "Pada reaksi penetralan (Asam + Basa → Garam + Air), kation logam dari basa bergabung dengan anion sisa asam membentuk senyawa garam.",
+                langkah: "a. Asam klorida (HCl) melepas ion Cl⁻ dan kalium hidroksida (KOH) melepas ion K⁺.\n   Penggabungan K⁺ dan Cl⁻ menghasilkan garam Kalium Klorida (KCl).\n   Reaksi lengkap: HCl + KOH → KCl + H₂O\n\nb. Asam sulfat (H₂SO₄) melepas ion SO₄²⁻ dan natrium hidroksida (NaOH) melepas ion Na⁺.\n   Penggabungan 2 ion Na⁺ dan 1 ion SO₄²⁻ menghasilkan garam Natrium Sulfat (Na₂SO₄).\n   Reaksi lengkap: H₂SO₄ + 2 NaOH → Na₂SO₄ + 2 H₂O",
+                kesimpulan: "a. Garam KCl (Kalium klorida);   b. Garam Na₂SO₄ (Natrium sulfat)."
+            },
+            {
+                num: 5,
+                topic: "Studi Kasus Penerapan Asam-Basa dalam Bidang Pertanian",
+                q: "Pak Budi memiliki lahan pertanian di daerah rawa gambut. Setelah diukur dengan pH meter tanah, diperoleh nilai pH tanah sebesar 4,3 sehingga tanaman jagung yang ditanam mengalami daun menguning dan pertumbuhan terhambat. Jelaskan penyebab kondisi tanah tersebut dan solusi kimia yang tepat dilakukan Pak Budi!",
+                analisis: "Sebagian besar tanaman budidaya (termasuk jagung) tumbuh optimal pada tanah dengan pH netral sekitar 6,5 – 7,0. Nilai pH = 4,3 menandakan tanah bersifat terlalu asam.",
+                langkah: "1. Penyebab: Tanah rawa gambut mengandung banyak asam organik sehingga pH rendah (4,3), yang menghambat penyerapan unsur hara oleh akar tanaman.\n2. Solusi Kimia: Menerapkan prinsip reaksi penetralan dengan cara menaburkan kapur pertanian (kalsium karbonat CaCO₃ atau kapur tohor CaO / Ca(OH)₂) yang bersifat basa ke lahan pertanian untuk menetralkan kelebihan asam tanah hingga pH naik mendekati 7.",
+                kesimpulan: "Tanah bersifat terlalu asam (pH 4,3); solusinya adalah pengapuran tanah menggunakan kapur pertanian (CaCO₃ / CaO) yang bersifat basa."
+            }
+        ];
+
+        function renderExamples() {
+            const container = document.getElementById('examples-container');
+            container.innerHTML = examplesData.map((ex, idx) => `
+                <div class="ex-card">
+                    <div class="ex-head">
+                        <span class="ex-num">Contoh Soal #${ex.num}</span>
+                        <span class="ex-topic">${ex.topic}</span>
+                    </div>
+                    <p class="ex-q-text">${ex.q}</p>
+                    <button class="btn-sol" id="btn-sol-${idx}" onclick="toggleExample(${idx})">
+                        👁️ Tampilkan Pembahasan
+                    </button>
+                    <div class="ex-sol-box" id="sol-box-${idx}">
+                        <div class="sol-step" style="white-space: pre-line;"><span class="sol-lbl">Analisis Konsep:</span>\n${ex.analisis}</div>
+                        <div class="sol-step" style="white-space: pre-line;"><span class="sol-lbl">Langkah Penyelesaian:</span>\n${ex.langkah}</div>
+                        <div class="sol-step"><span class="sol-lbl">Kesimpulan Jawaban:</span> <span class="final-ans-pill">${ex.kesimpulan}</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleExample(idx) {
+            const box = document.getElementById(`sol-box-${idx}`);
+            const btn = document.getElementById(`btn-sol-${idx}`);
+            box.classList.toggle('open');
+            btn.textContent = box.classList.contains('open') ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+        }
+
+        let allExamplesOpen = false;
+        function toggleAllExamples() {
+            allExamplesOpen = !allExamplesOpen;
+            document.getElementById('btn-toggle-all').textContent = allExamplesOpen ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+            examplesData.forEach((_, idx) => {
+                const box = document.getElementById(`sol-box-${idx}`);
+                const btn = document.getElementById(`btn-sol-${idx}`);
+                if (allExamplesOpen) {
+                    box.classList.add('open');
+                    btn.textContent = '🙈 Sembunyikan Pembahasan';
+                } else {
+                    box.classList.remove('open');
+                    btn.textContent = '👁️ Tampilkan Pembahasan';
+                }
+            });
+        }
+
+        // =========================================================================
+        // 7. TAB 4: LATIHAN SOAL INTERAKTIF (10 BUTIR PILIHAN GANDA)
+        // =========================================================================
+        const quizData = [
+            {
+                id: 1,
+                q: "Menurut teori Arrhenius, suatu zat digolongkan sebagai larutan asam apabila di dalam pelarut air melepaskan...",
+                opts: [
+                    "Ion hidroksida (OH⁻)",
+                    "Ion hidrogen (H⁺)",
+                    "Ion natrium (Na⁺)",
+                    "Ion klorida (Cl⁻)"
+                ],
+                ans: 1,
+                exp: "Menurut teori Arrhenius, larutan asam melepaskan ion hidrogen (H⁺) saat dilarutkan dalam air, sedangkan basa melepaskan ion hidroksida (OH⁻)."
+            },
+            {
+                id: 2,
+                q: "Perhatikan sifat-sifat zat berikut:\n(1) Terasa licin di kulit seperti sabun\n(2) Bersifat korosif terhadap logam\n(3) Mengubah warna kertas lakmus merah menjadi biru\n(4) Memiliki nilai pH lebih kecil dari 7\n\nSifat yang dimiliki oleh larutan basa ditunjukkan oleh nomor...",
+                opts: ["(1) dan (2)", "(1) dan (3)", "(2) dan (4)", "(3) dan (4)"],
+                ans: 1,
+                exp: "Larutan basa terasa licin di kulit (1), bersifat kaustik, memiliki pH > 7, dan mengubah kertas lakmus merah menjadi biru (3)."
+            },
+            {
+                id: 3,
+                q: "Di antara kelompok senyawa kimia berikut ini, yang seluruhnya termasuk senyawa basa adalah...",
+                opts: [
+                    "HCl, H₂SO₄, dan CH₃COOH",
+                    "NaOH, Ca(OH)₂, dan Mg(OH)₂",
+                    "NaCl, KNO₃, dan CaCO₃",
+                    "HCl, NaOH, dan NaCl"
+                ],
+                ans: 1,
+                exp: "NaOH (natrium hidroksida), Ca(OH)₂ (kalsium hidroksida), dan Mg(OH)₂ (magnesium hidroksida) semuanya mengandung gugus hidroksida (OH⁻) sehingga merupakan senyawa basa."
+            },
+            {
+                id: 4,
+                q: "Seorang siswa menguji larutan X menggunakan kertas lakmus merah dan lakmus biru. Hasilnya, kertas lakmus merah tetap berwarna merah, sedangkan kertas lakmus biru tetap berwarna biru. Berdasarkan hasil tersebut, larutan X kemungkinan adalah...",
+                opts: [
+                    "Air cuka dapur",
+                    "Larutan air sabun",
+                    "Larutan garam dapur (NaCl)",
+                    "Air perasan jeruk nipis"
+                ],
+                ans: 2,
+                exp: "Larutan yang tidak mengubah warna lakmus merah maupun biru bersifat netral (pH ≈ 7), contohnya larutan garam dapur (NaCl) atau air murni."
+            },
+            {
+                id: 5,
+                q: "Ekstrak kunyit dapat digunakan sebagai indikator alami karena jika diteteskan ke dalam larutan air kapur sirih (bersifat basa) warnanya akan berubah menjadi...",
+                opts: [
+                    "Kuning cerah",
+                    "Merah bata / cokelat kemerahan",
+                    "Tidak berwarna (bening)",
+                    "Biru tua"
+                ],
+                ans: 1,
+                exp: "Senyawa kurkumin dalam ekstrak kunyit tetap kuning cerah pada larutan asam/netral dan berubah menjadi merah bata kecokelatan pada larutan basa."
+            },
+            {
+                id: 6,
+                q: "Larutan fenolftalein (PP) diteteskan ke dalam sebuah gelas kimia berisi cairan tak berwarna, dan campuran tersebut langsung berubah menjadi merah muda terang (magenta). Hal ini menunjukkan bahwa cairan tersebut memiliki...",
+                opts: [
+                    "pH < 3 (Asam Kuat)",
+                    "pH = 7 (Netral)",
+                    "pH > 8,3 (Bersifat Basa)",
+                    "Konsentrasi ion H⁺ sangat tinggi"
+                ],
+                ans: 2,
+                exp: "Indikator fenolftalein tidak berwarna pada rentang pH 0–8,2 dan berubah menjadi merah muda terang pada larutan basa dengan pH > 8,3."
+            },
+            {
+                id: 7,
+                q: "Empat larutan P, Q, R, dan S diukur menggunakan pH meter dan diperoleh hasil berturut-turut: P = 2,1; Q = 6,4; R = 7,0; dan S = 12,8. Urutan larutan dari yang bersifat paling asam hingga paling basa adalah...",
+                opts: [
+                    "S – R – Q – P",
+                    "P – Q – R – S",
+                    "Q – P – R – S",
+                    "R – Q – P – S"
+                ],
+                ans: 1,
+                exp: "Semakin rendah pH semakin kuat sifat asamnya, dan semakin tinggi pH semakin kuat sifat basanya. Jadi urutannya adalah P (2,1) → Q (6,4) → R (7,0) → S (12,8)."
+            },
+            {
+                id: 8,
+                q: "Reaksi kimia antara larutan asam dan larutan basa yang menghasilkan senyawa garam dan air disebut reaksi...",
+                opts: ["Oksidasi", "Penetralan", "Fermentasi", "Pembakaran"],
+                ans: 1,
+                exp: "Reaksi antara asam dan basa membentuk garam dan air disebut reaksi penetralan karena ion H⁺ dan OH⁻ saling menetralkan membentuk air (H₂O)."
+            },
+            {
+                id: 9,
+                q: "Penderita sakit maag dianjurkan meminum obat antasida yang mengandung magnesium hidroksida Mg(OH)₂ karena senyawa tersebut berfungsi untuk...",
+                opts: [
+                    "Menambah kadar asam klorida di dalam lambung",
+                    "Menetralkan kelebihan asam lambung (HCl) sehingga nyeri berkurang",
+                    "Mengubah enzim lambung menjadi gas karbon dioksida",
+                    "Membunuh seluruh bakteri baik di dalam usus halus"
+                ],
+                ans: 1,
+                exp: "Mg(OH)₂ merupakan basa lemah yang bereaksi menetralkan kelebihan asam lambung (HCl) menjadi garam MgCl₂ dan air (H₂O)."
+            },
+            {
+                id: 10,
+                q: "Jika 25 mL larutan asam klorida (HCl) dititrasi dengan larutan natrium hidroksida (NaOH) hingga mencapai titik netral sempurna (pH = 7,0), maka zat yang terdapat di dalam gelas reaksi pada titik tersebut adalah...",
+                opts: [
+                    "Gas hidrogen dan logam natrium",
+                    "Larutan garam natrium klorida (NaCl) dan air (H₂O)",
+                    "Asam sulfat dan gas klorin",
+                    "Kalsium karbonat dan karbon dioksida"
+                ],
+                ans: 1,
+                exp: "Sesuai persamaan HCl + NaOH → NaCl + H₂O, pada titik netral sempurna seluruh HCl dan NaOH habis bereaksi membentuk garam NaCl terlarut dalam air."
+            }
+        ];
+
+        let userChoices = new Array(quizData.length).fill(null);
+        let quizGraded = false;
+
+        function renderJumpBar() {
+            const bar = document.getElementById('q-jump-bar');
+            const title = `<span style="font-size: 0.78rem; font-weight: 700; color: #475569; margin-right: 0.3rem;">Navigasi Nomor:</span>`;
+            const dots = quizData.map((q, idx) => {
+                let cls = 'q-dot';
+                if (!quizGraded) {
+                    if (userChoices[idx] !== null) cls += ' answered';
+                } else {
+                    cls += userChoices[idx] === q.ans ? ' ok' : ' bad';
+                }
+                return `<button class="${cls}" onclick="jumpToQ(${idx})">${q.id}</button>`;
+            }).join('');
+            bar.innerHTML = title + dots;
+        }
+
+        function jumpToQ(idx) {
+            const el = document.getElementById(`quiz-item-${idx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-list-container');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            container.innerHTML = quizData.map((item, qIdx) => {
+                const chosen = userChoices[qIdx];
+
+                return `
+                    <div class="quiz-card" id="quiz-item-${qIdx}">
+                        <div class="quiz-top">
+                            <div class="quiz-num-label">
+                                <span>${item.id}</span>
+                                Butir Soal Nomor ${item.id}
+                            </div>
+                            ${chosen !== null && !quizGraded ? '<span style="font-size: 0.74rem; font-weight: 700; color: #2563eb;">✓ Terpilih</span>' : ''}
+                        </div>
+                        <p class="quiz-q">${item.q}</p>
+                        <div class="opts-col">
+                            ${item.opts.map((optStr, oIdx) => {
+                                let cls = 'opt-btn';
+                                let badge = '';
+
+                                if (!quizGraded) {
+                                    if (chosen === oIdx) cls += ' selected';
+                                } else {
+                                    if (oIdx === item.ans) {
+                                        cls += ' correct';
+                                        badge = '✅ Kunci Jawaban';
+                                    } else if (chosen === oIdx && chosen !== item.ans) {
+                                        cls += ' wrong';
+                                        badge = '❌ Jawabanmu';
+                                    }
+                                }
+
+                                return `
+                                    <button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx})" ${quizGraded ? 'disabled' : ''}>
+                                        <span class="opt-left">
+                                            <span class="opt-letter">${letters[oIdx]}</span>
+                                            <span>${optStr}</span>
+                                        </span>
+                                        ${badge ? `<span style="font-size: 0.78rem; font-weight: 800; white-space: nowrap;">${badge}</span>` : ''}
+                                    </button>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        ${quizGraded ? `
+                            <div class="quiz-exp ${chosen === item.ans ? 'is-ok' : ''}">
+                                <strong>${chosen === item.ans ? '🎉 Jawaban Benar!' : `💡 Kunci: ${letters[item.ans]} • Pembahasan Singkat:`}</strong><br>
+                                ${item.exp}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            const doneCount = userChoices.filter(x => x !== null).length;
+            document.getElementById('quiz-progress-lbl').textContent = `${doneCount} / 10`;
+            renderJumpBar();
+        }
+
+        function pickOption(qIdx, oIdx) {
+            if (quizGraded) return;
+            userChoices[qIdx] = oIdx;
+            document.getElementById('quiz-warn').style.display = 'none';
+            renderQuiz();
+        }
+
+        function gradeQuiz() {
+            const firstUnanswered = userChoices.findIndex(x => x === null);
+            if (firstUnanswered !== -1) {
+                const warn = document.getElementById('quiz-warn');
+                warn.style.display = 'block';
+                warn.textContent = `⚠️ Soal nomor ${firstUnanswered + 1} belum dijawab. Silakan selesaikan seluruh 10 soal terlebih dahulu!`;
+                jumpToQ(firstUnanswered);
+                const card = document.getElementById(`quiz-item-${firstUnanswered}`);
+                card.style.borderColor = '#d97706';
+                setTimeout(() => { card.style.borderColor = '#e2e8f0'; }, 2000);
+                return;
+            }
+
+            quizGraded = true;
+            let rightCount = 0;
+            quizData.forEach((item, idx) => {
+                if (userChoices[idx] === item.ans) rightCount++;
+            });
+
+            const wrongCount = quizData.length - rightCount;
+            const totalScore = rightCount * 10;
+
+            const nama = document.getElementById('siswa-nama').value.trim() || 'Siswa Kelas IX';
+            const kelas = document.getElementById('siswa-kelas').value.trim() || '-';
+
+            document.getElementById('result-score').textContent = totalScore;
+            document.getElementById('result-student').textContent = `Nama Siswa: ${nama}  |  Kelas: ${kelas}`;
+            document.getElementById('result-stats').textContent = `✅ Jawaban Benar: ${rightCount} soal   •   ❌ Jawaban Salah: ${wrongCount} soal`;
+
+            let predikat = 'Terus Semangat Belajar!';
+            if (totalScore >= 90) predikat = '🏆 Predikat: SANGAT BAIK (Tuntas Istimewa)';
+            else if (totalScore >= 75) predikat = '🌟 Predikat: BAIK (Tuntas KKM)';
+            else predikat = '📘 Predikat: PERLU BIMBINGAN (Pelajari Pembahasan di Bawah)';
+
+            document.getElementById('result-predikat').textContent = predikat;
+            document.getElementById('result-banner').classList.add('show');
+            document.getElementById('btn-submit-eval').disabled = true;
+
+            renderQuiz();
+            document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetQuiz() {
+            userChoices = new Array(quizData.length).fill(null);
+            quizGraded = false;
+            document.getElementById('result-banner').classList.remove('show');
+            document.getElementById('quiz-warn').style.display = 'none';
+            document.getElementById('btn-submit-eval').disabled = false;
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 8. INISIALISASI HALAMAN SAAT DIMUAT
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderIndicatorCards();
+            selectNeutralRx(0);
+            renderPresetButtons();
+            updateBeakerLab();
+            updateTitrationView(false);
+            renderExamples();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
